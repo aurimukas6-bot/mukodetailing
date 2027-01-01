@@ -58,10 +58,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
-      <nav className="border-b border-zinc-800 bg-black/90 sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center">
-            <img src="/logo.png" alt="MukO detailing" className="h-10 w-auto object-contain" />
+            <img src="/logo.png" alt="MukO detailing" className="h-14 md:h-16 w-auto object-contain" />
           </div>
           <div className="hidden md:flex gap-8 text-sm text-zinc-400">
             <a href="#galerija" className="hover:text-white">Atlikti darbai</a>
@@ -84,14 +84,6 @@ export default function Home() {
         </div>
       )}
 
-      <header className="py-8 md:py-12 px-4 text-center border-b border-zinc-900">
-        <div className="max-w-4xl mx-auto">
-          <img
-            src="/logo.png"
-            alt="MukO detailing"
-            className="w-full max-w-3xl max-h-28 md:max-h-36 mx-auto object-contain drop-shadow-[0_0_25px_rgba(255,255,255,0.12)]"
-          />
-        </div>
       </header>
 
       <section id="galerija" className="py-14 px-4 max-w-6xl mx-auto">

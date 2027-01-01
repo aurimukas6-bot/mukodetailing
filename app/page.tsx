@@ -42,7 +42,15 @@ export default function Home() {
         </div>
       </nav>
 
-      <header className="py-20 px-4 text-center border-b border-zinc-900">
+           <header className="py-16 md:py-24 px-4 text-center border-b border-zinc-900">
+        <div className="max-w-4xl mx-auto">
+          <img 
+            src="/logo.png" 
+            alt="MukO detailing" 
+            className="w-full max-w-xl md:max-w-2xl h-auto mx-auto object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.12)]" 
+          />
+        </div>
+      </header>
         <div className="max-w-3xl mx-auto">
           <img src="/logo.png" alt="MukO detailing" className="h-32 md:h-40 mx-auto object-contain" />
         </div>

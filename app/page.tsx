@@ -226,4 +226,13 @@ export default function Home() {
 
       <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-5">
         <img src="/logo.png" alt="MukO detailing" className="h-10 mx-auto object-contain opacity-80" />
-        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
+                <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
+          <a href={FB_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Facebook: mukodetailing</a>
+          <a href={IG_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Instagram: @mukodetailing</a>
+          <button onClick={handleShare} className="underline hover:text-white cursor-pointer">🔗 Dalintis programėle</button>
+        </div>
+        <p className="text-xs text-zinc-600 pt-2">© 2027 MukO detailing. Visos teisės saugomos.</p>
+      </footer>
+    </div>
+  );
+}

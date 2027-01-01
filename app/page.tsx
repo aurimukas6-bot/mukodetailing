@@ -97,7 +97,40 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
+            <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
+        <div className="bg-gradient-to-br from-zinc-900/70 via-zinc-950 to-black border border-zinc-800 rounded-3xl p-8">
+          <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Firminė atributika</span>
+          <h2 className="text-2xl md:text-3xl font-bold mt-1 mb-2">Automobilių kvapukai pagal šablonus</h2>
+          <p className="text-zinc-400 text-sm mb-8">Išsirinkite patinkančią formą arba užsisakykite individualų kvapuką su savo automobilio marke, modeliu ir pasirinkta spalva:</p>
+          
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            <div className="bg-black border border-zinc-800 rounded-2xl p-4 text-center flex flex-col justify-between">
+              <img src="/sablonai1.png" alt="11 firminių formų" className="w-full h-auto rounded-xl object-contain" />
+              <p className="text-xs text-zinc-300 mt-3 font-semibold">1. Firminių formų šablonai (11 variantų)</p>
+            </div>
+            <div className="bg-black border border-zinc-800 rounded-2xl p-4 text-center flex flex-col justify-between">
+              <img src="/sablonai2.png" alt="Audi modelių šablonai" className="w-full h-auto rounded-xl object-contain" />
+              <p className="text-xs text-zinc-300 mt-3 font-semibold">2. Vardiniai su modeliu (pvz., Audi S / RS)</p>
+            </div>
+            <div className="bg-black border border-zinc-800 rounded-2xl p-4 text-center flex flex-col justify-between">
+              <img src="/sablonai3.png" alt="VW Multivan spalvų pasirinkimas" className="w-full h-auto rounded-xl object-contain" />
+              <p className="text-xs text-zinc-300 mt-3 font-semibold">3. Individualus dizainas ir spalvos (pvz., VW)</p>
+            </div>
+          </div>
+
+          <div className="bg-black/80 border border-zinc-800 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 className="font-bold text-white">Norite užsisakyti patikusį šabloną?</h3>
+              <p className="text-xs text-zinc-400 mt-1">Parašykite mums pasirinkto šablono formą arba savo automobilio markę, modelį ir norimą spalvą.</p>
+            </div>
+            <div className="flex gap-3 shrink-0">
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-5 py-3 rounded-xl hover:bg-zinc-200 transition">Užsakyti per Facebook</a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 text-white font-semibold px-5 py-3 rounded-xl hover:bg-zinc-800 transition">Užsakyti per Instagram</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
         <div className="bg-gradient-to-br from-zinc-900/70 via-zinc-950 to-black border border-zinc-800 rounded-3xl p-8">
           <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Firminė atributika</span>
           <h2 className="text-2xl md:text-3xl font-bold mt-1 mb-2">Automobilių kvapukai pagal šablonus</h2>

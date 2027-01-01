@@ -123,4 +123,11 @@ export default function Home() {
         </div>
         <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
         <div className="flex justify-center gap-4 pt-2">
-          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Facebook: mukodetailing</a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Facebook: mukodetailing</a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Instagram: @mukodetailing</a>
+        </div>
+        <p className="text-xs text-zinc-600 pt-4">© 2027 MukO detailing. Visos teisės saugomos.</p>
+      </footer>
+    </div>
+  );
+}

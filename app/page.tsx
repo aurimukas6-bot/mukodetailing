@@ -28,8 +28,7 @@ export default function Home() {
       <nav className="border-b border-zinc-800 bg-black/90 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="MukO" className="h-9 w-auto object-contain" />
-            <span className="font-black text-lg tracking-wider uppercase hidden sm:inline">Muk<span className="text-zinc-400">O</span> <span className="font-light text-sm text-zinc-400">detailing</span></span>
+            <img src="/logo.png" alt="MukO" className="h-11 w-auto object-contain" />
           </div>
           <div className="hidden md:flex gap-8 text-sm text-zinc-400">
             <a href="#galerija" className="hover:text-white">Atlikti darbai</a>

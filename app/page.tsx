@@ -114,4 +114,56 @@ export default function Home() {
                 <h3 className="font-bold text-sm">2. Pasimatuokite savo automobilio kvapuką:</h3>
                 <input type="text" value={carInput} onChange={(e) => setCarInput(e.target.value.toUpperCase())} placeholder="Įrašykite modelį (pvz. BMW E60)" className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white" />
                 <div className="flex gap-2">
-                  {COLORS.map((c) => (
+                                    {COLORS.map((c) => (
+                    <button
+                      key={c.name}
+                      onClick={() => setScentColor(c)}
+                      className="w-7 h-7 rounded-full border-2 transition"
+                      style={{
+                        backgroundColor: c.hex,
+                        borderColor: scentColor.name === c.name ? '#fff' : 'transparent',
+                      }}
+                      title={c.name}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-center">
+              <div
+                className="w-48 h-64 rounded-2xl border-2 border-zinc-700 flex flex-col items-center justify-between p-5 shadow-2xl transition-all"
+                style={{
+                  background: `radial-gradient(circle, ${scentColor.hex}66 0%, #09090b 85%)`,
+                }}
+              >
+                <img src="/logo.png" alt="MukO" className="h-14 object-contain mt-2" />
+                <div className="text-center">
+                  <div className="text-xs text-zinc-400 uppercase tracking-widest">Modelis</div>
+                  <div className="font-black text-white text-sm mt-0.5">{carInput || 'JŪSŲ MODELIS'}</div>
+                </div>
+                <div className="flex gap-2 w-full">
+                  <a href="https://facebook.com" target="_blank" rel="noreferrer" className="flex-1 text-center text-[11px] bg-white text-black font-bold py-1.5 rounded-lg">FB</a>
+                  <a href="https://instagram.com" target="_blank" rel="noreferrer" className="flex-1 text-center text-[11px] bg-zinc-900 border border-zinc-700 text-white font-semibold py-1.5 rounded-lg">IG</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-4">
+        <div className="font-black text-lg tracking-wider uppercase">
+          <span className="text-white">Muk<span className="text-zinc-400">O</span></span>{' '}
+          <span className="text-zinc-500 font-light text-sm">detailing</span>
+        </div>
+        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
+        <div className="flex justify-center gap-4 pt-2">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Facebook: mukodetailing</a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Instagram: @mukodetailing</a>
+        </div>
+        <p className="text-xs text-zinc-600 pt-4">© 2027 MukO detailing. Visos teisės saugomos.</p>
+      </footer>
+    </div>
+  );
+}

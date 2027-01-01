@@ -22,6 +22,31 @@ export default function Home() {
   const [selectedShape, setSelectedShape] = useState(SHAPES[0]);
   const [carModel, setCarModel] = useState('');
   const [color, setColor] = useState('Mėlyna');
+  const [copiedMsg, setCopiedMsg] = useState('');
+
+  const handleShare = async () => {
+    const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://vercel.app';
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'MukO detailing | Lentvaris',
+          text: 'Automobilių estetika, remontas ir individualūs kvapukai Lentvaryje:',
+          url: shareUrl,
+        });
+      } catch {}
+    } else {
+      navigator.clipboard.writeText(shareUrl);
+      setCopiedMsg('Nuoroda nukopijuota! Galite siųsti draugams.');
+      setTimeout(() => setCopiedMsg(''), 3000);
+    }
+  };
+
+  const copyOrderText = () => {
+    const text = `Sveiki! Norėčiau užsisakyti MukO detailing kvapuką:\n• Forma: ${selectedShape}${carModel ? `\n• Automobilio modelis: ${carModel}` : ''}\n• Spalva: ${color}`;
+    navigator.clipboard.writeText(text);
+    setCopiedMsg('Užsakymo tekstas nukopijuotas! Tiesiog įklijuokite (Paste) į žinutę.');
+    setTimeout(() => setCopiedMsg(''), 4000);
+  };
 
   return (
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
@@ -36,11 +61,20 @@ export default function Home() {
             <a href="#kvapukai" className="hover:text-white">Kvapukai</a>
           </div>
           <div className="flex gap-2">
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="bg-zinc-900 border border-zinc-700 px-3 py-1.5 rounded-lg text-xs">Instagram</a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="bg-white text-black px-3 py-1.5 rounded-lg text-xs font-bold">Facebook</a>
+            <button onClick={handleShare} className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-3 py-1.5 rounded-lg text-xs text-zinc-200 cursor-pointer">
+              🔗 Dalintis
+            </button>
+            <a href="https://ig.me" target="_blank" rel="noreferrer" className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-3 py-1.5 rounded-lg text-xs">IG žinutė</a>
+            <a href="https://m.me" target="_blank" rel="noreferrer" className="bg-white hover:bg-zinc-200 text-black px-3 py-1.5 rounded-lg text-xs font-bold">Messenger</a>
           </div>
         </div>
       </nav>
+
+      {copiedMsg && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-600 text-white text-xs font-bold px-5 py-3 rounded-full shadow-2xl">
+          ✓ {copiedMsg}
+        </div>
+      )}
 
       <header className="py-8 md:py-12 px-4 text-center border-b border-zinc-900">
         <div className="max-w-4xl mx-auto">
@@ -55,11 +89,11 @@ export default function Home() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija</h2>
-            <p className="text-zinc-400 text-sm mt-1">Pavyzdžiai iš mūsų studijos Lentvaryje. Daugiau kasdienių darbų nuotraukų rasite socialiniuose tinkluose.</p>
+            <p className="text-zinc-400 text-sm mt-1">Pavyzdžiai iš mūsų studijos Lentvaryje. Sekite ir rašykite mums socialiniuose tinkluose.</p>
           </div>
-          <div className="flex gap-2 shrink-0">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl">Daugiau Facebook →</a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 text-white px-4 py-2.5 rounded-xl">Instagram →</a>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl">Facebook puslapis →</a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 text-white px-4 py-2.5 rounded-xl">Instagram profilis →</a>
           </div>
         </div>
 
@@ -74,7 +108,7 @@ export default function Home() {
       <section id="paslaugos" className="py-16 px-4 bg-zinc-950 border-y border-zinc-900">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Atliekami darbai</h2>
-          <p className="text-zinc-400 text-sm mb-10">Dėl konkretaus darbo apimties ir laiko susisiekite žinute.</p>
+          <p className="text-zinc-400 text-sm mb-10">Dėl konkretaus darbo apimties ir laiko parašykite mums per Messenger arba Instagram.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SERVICES.map((item, idx) => (
               <div key={idx} className="bg-black border border-zinc-800 p-6 rounded-2xl">
@@ -159,29 +193,37 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-xl flex flex-col lg:flex-row items-center justify-between gap-4">
               <div className="text-xs text-zinc-300">
                 Jūsų pasirinkimas: <strong className="text-white">{selectedShape}</strong>
                 {carModel && <> • Modelis: <strong className="text-white">{carModel}</strong></>}
                 {' '}• Spalva: <strong className="text-white">{color}</strong>
               </div>
-              <div className="flex gap-3 shrink-0">
-                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-lg">Užsakyti per Facebook</a>
-                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-950 border border-zinc-700 text-white font-semibold px-4 py-2.5 rounded-lg">Užsakyti per Instagram</a>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <button type="button" onClick={copyOrderText} className="text-xs bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
+                  📋 Kopijuoti tekstą
+                </button>
+                <a href="https://m.me" onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-lg">
+                  Siųsti per Messenger
+                </a>
+                <a href="https://ig.me" onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-zinc-950 border border-zinc-700 text-white font-semibold px-4 py-2.5 rounded-lg">
+                  Siųsti per Instagram
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-4">
+      <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-5">
         <img src="/logo.png" alt="MukO detailing" className="h-10 mx-auto object-contain opacity-80" />
         <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
-        <div className="flex justify-center gap-4 text-sm text-zinc-400">
-          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="underline">Facebook: mukodetailing</a>
-          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="underline">Instagram: @mukodetailing</a>
+        <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="underline hover:text-white">Facebook: mukodetailing</a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="underline hover:text-white">Instagram: @mukodetailing</a>
+          <button onClick={handleShare} className="underline hover:text-white cursor-pointer">🔗 Dalintis programėle</button>
         </div>
-        <p className="text-xs text-zinc-600 pt-4">© 2027 MukO detailing. Visos teisės saugomos.</p>
+        <p className="text-xs text-zinc-600 pt-2">© 2027 MukO detailing. Visos teisės saugomos.</p>
       </footer>
     </div>
   );

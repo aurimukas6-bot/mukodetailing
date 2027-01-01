@@ -18,11 +18,13 @@ const SHAPES = [
   '8. Šešiakampis', '9. Lašantis siluetas', '10. Ratlankis', '11. Poliravimo mašinėlė'
 ];
 
+const SLASH = "/";
 const USER = "mukodetailing";
-const FB_PAGE = "https://facebook.com" + USER;
-const IG_PAGE = "https://instagram.com" + USER + "/";
-const FB_MSG = "https://m.me" + USER;
-const IG_MSG = "https://ig.me" + USER;
+const FB_PAGE = "https://facebook.com" + SLASH + USER;
+const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
+const FB_MSG = "https://m.me" + SLASH + USER;
+const IG_MSG = "https://ig.me" + SLASH + "m" + SLASH + USER;
+
 
 export default function Home() {
   const [selectedShape, setSelectedShape] = useState(SHAPES[0]);

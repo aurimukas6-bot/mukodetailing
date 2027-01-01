@@ -28,7 +28,7 @@ export default function Home() {
       <nav className="border-b border-zinc-800 bg-black/90 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center">
-            <img src="/logo.png" alt="MukO detailing" className="h-11 w-auto object-contain" />
+            <img src="/logo.png" alt="MukO detailing" className="h-10 w-auto object-contain" />
           </div>
           <div className="hidden md:flex gap-8 text-sm text-zinc-400">
             <a href="#galerija" className="hover:text-white">Atlikti darbai</a>
@@ -42,16 +42,16 @@ export default function Home() {
         </div>
       </nav>
 
-      <header className="py-16 md:py-24 px-4 text-center border-b border-zinc-900">
+      <header className="py-8 md:py-12 px-4 text-center border-b border-zinc-900">
         <div className="max-w-4xl mx-auto">
           <img
             src="/logo.png"
             alt="MukO detailing"
-            className="w-full max-w-xl md:max-w-2xl h-auto mx-auto object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.12)]"
+            className="w-full max-w-3xl max-h-28 md:max-h-36 mx-auto object-contain drop-shadow-[0_0_25px_rgba(255,255,255,0.12)]"
           />
         </div>
       </header>
-      <section id="galerija" className="py-16 px-4 max-w-6xl mx-auto">
+      <section id="galerija" className="py-14 px-4 max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija</h2>

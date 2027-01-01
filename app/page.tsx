@@ -124,3 +124,27 @@ export default function Home() {
               </div>
               <div className="flex flex-wrap gap-3 pt-2">
                 <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-lg">Užsakyti per Facebook</a>
+                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 text-white font-semibold px-4 py-2.5 rounded-lg">Užsakyti per Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-4">
+        <div className="font-black text-lg tracking-wider uppercase">
+          <span className="text-white">Muk<span className="text-zinc-400">O</span></span> <span className="text-zinc-500 font-light text-sm">detailing</span>
+        </div>
+        <div className="flex justify-center items-center gap-2 text-sm text-zinc-400">
+          <MapPin className="w-4 h-4 text-white" />
+          <span>Lentvaris, Trakų raj.</span>
+        </div>
+        <div className="flex justify-center gap-4 pt-2">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Facebook: mukodetailing</a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Instagram: @mukodetailing</a>
+        </div>
+        <p className="text-xs text-zinc-600 pt-4">© {new Date().getFullYear()} MukO detailing. Visos teisės saugomos.</p>
+      </footer>
+    </div>
+  );
+}

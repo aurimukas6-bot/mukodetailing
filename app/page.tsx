@@ -19,7 +19,6 @@ const SHAPES = [
 ];
 
 export default function Home() {
-  const [pos, setPos] = useState(50);
   const [selectedShape, setSelectedShape] = useState(SHAPES[0]);
   const [carModel, setCarModel] = useState('');
   const [color, setColor] = useState('Mėlyna');
@@ -33,7 +32,7 @@ export default function Home() {
             <span className="font-black text-lg tracking-wider uppercase hidden sm:inline">Muk<span className="text-zinc-400">O</span> <span className="font-light text-sm text-zinc-400">detailing</span></span>
           </div>
           <div className="hidden md:flex gap-8 text-sm text-zinc-400">
-            <a href="#darbai" className="hover:text-white">Darbai</a>
+            <a href="#galerija" className="hover:text-white">Atlikti darbai</a>
             <a href="#paslaugos" className="hover:text-white">Paslaugos</a>
             <a href="#kvapukai" className="hover:text-white">Kvapukai</a>
           </div>
@@ -55,29 +54,23 @@ export default function Home() {
           </div>
         </div>
       </header>
-      <section id="darbai" className="py-16 px-4 max-w-5xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold mb-2">Atlikti darbai ir rezultatai</h2>
-        <p className="text-zinc-400 text-sm mb-6">↔ Stumdykite slankiklį, kad pamatytumėte skirtumą prieš ir po</p>
-        <div className="bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden">
-          <div className="relative h-80 md:h-96 w-full select-none overflow-hidden">
-            <img src="https://unsplash.com" alt="Po" className="absolute inset-0 w-full h-full object-cover" />
-            <span className="absolute top-4 right-4 bg-white text-black text-xs font-black px-3 py-1 rounded">PO</span>
-            <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-              <img src="https://unsplash.com" alt="Prieš" className="absolute inset-0 w-full h-full object-cover grayscale" />
-              <span className="absolute top-4 left-4 bg-black/80 text-white text-xs font-bold px-3 py-1 rounded border border-zinc-700">PRIEŠ</span>
-            </div>
-            <div className="absolute top-0 bottom-0 w-0.5 bg-white pointer-events-none" style={{ left: `${pos}%` }}>
-              <div className="w-9 h-9 bg-white text-black rounded-full flex items-center justify-center shadow -ml-[18px] top-1/2 -translate-y-1/2 relative font-bold text-xs">↔</div>
-            </div>
-            <input type="range" min="0" max="100" value={pos} onChange={(e) => setPos(Number(e.target.value))} className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
+      <section id="galerija" className="py-16 px-4 max-w-6xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija</h2>
+            <p className="text-zinc-400 text-sm mt-1">Pavyzdžiai iš mūsų studijos Lentvaryje. Daugiau kasdienių darbų nuotraukų rasite socialiniuose tinkluose.</p>
           </div>
-          <div className="p-5 flex justify-between items-center border-t border-zinc-900">
-            <div>
-              <h3 className="font-bold">Kėbulo atnaujinimas ir detalių paruošimas</h3>
-              <p className="text-xs text-zinc-400">Daugiau darbų nuotraukų rasite mūsų Instagram ir Facebook paskyrose.</p>
-            </div>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 px-3 py-2 rounded-lg shrink-0">@mukodetailing →</a>
+          <div className="flex gap-2 shrink-0">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl">Daugiau Facebook →</a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 text-white px-4 py-2.5 rounded-xl">Instagram →</a>
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <img src="/darbas1.jpg" alt="Atliktas darbas 1" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
+          <img src="/darbas2.jpg" alt="Atliktas darbas 2" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
+          <img src="/darbas3.jpg" alt="Atliktas darbas 3" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
+          <img src="/darbas4.jpg" alt="Atliktas darbas 4" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
         </div>
       </section>
 

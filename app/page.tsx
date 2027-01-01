@@ -20,8 +20,8 @@ const SHAPES = [
 
 const SLASH = "/";
 const USER = "mukodetailing";
-const FB_PAGE = "https://www.facebook.com" + SLASH + USER;
-const IG_PAGE = "https://www.instagram.com" + SLASH + USER + SLASH;
+const FB_PAGE = "https://facebook.com" + SLASH + USER;
+const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
 const FB_MSG = FB_PAGE;
 const IG_MSG = IG_PAGE;
 
@@ -54,7 +54,6 @@ export default function Home() {
     setCopiedMsg('Užsakymo tekstas nukopijuotas! Tiesiog įklijuokite (Paste) į žinutę.');
     setTimeout(() => setCopiedMsg(''), 4000);
   };
-
   return (
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
       <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-50">
@@ -82,6 +81,7 @@ export default function Home() {
           ✓ {copiedMsg}
         </div>
       )}
+
       <section id="galerija" className="py-12 px-4 max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
@@ -119,7 +119,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
         <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-8">
           <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Firminė atributika</span>

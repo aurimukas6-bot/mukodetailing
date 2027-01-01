@@ -27,8 +27,8 @@ export default function Home() {
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
       <nav className="border-b border-zinc-800 bg-black/90 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="MukO" className="h-11 w-auto object-contain" />
+          <div className="flex items-center">
+            <img src="/logo.png" alt="MukO detailing" className="h-11 w-auto object-contain" />
           </div>
           <div className="hidden md:flex gap-8 text-sm text-zinc-400">
             <a href="#galerija" className="hover:text-white">Atlikti darbai</a>
@@ -42,15 +42,9 @@ export default function Home() {
         </div>
       </nav>
 
-      <header className="py-16 px-4 text-center border-b border-zinc-900">
-        <div className="max-w-3xl mx-auto space-y-5">
-          <img src="/logo.png" alt="MukO detailing" className="h-28 md:h-36 mx-auto object-contain" />
-          <div className="inline-block px-3.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs">📍 Lentvaris, Lietuva</div>
-          <p className="text-zinc-400 max-w-xl mx-auto">Automobilio estetika, smulkūs remonto bei dažymo darbai, tiuningas ir individualūs kvapukai. Susipažinkite su mūsų atliktais darbais.</p>
-          <div className="pt-2 flex flex-wrap justify-center gap-3">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="bg-white text-black font-bold px-6 py-3 rounded-xl text-sm">Susisiekti per Facebook</a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="bg-zinc-900 border border-zinc-700 text-white font-semibold px-6 py-3 rounded-xl text-sm">Rašyti Instagram</a>
-          </div>
+      <header className="py-20 px-4 text-center border-b border-zinc-900">
+        <div className="max-w-3xl mx-auto">
+          <img src="/logo.png" alt="MukO detailing" className="h-32 md:h-40 mx-auto object-contain" />
         </div>
       </header>
       <section id="galerija" className="py-16 px-4 max-w-6xl mx-auto">

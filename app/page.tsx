@@ -18,10 +18,11 @@ const SHAPES = [
   '8. Šešiakampis', '9. Lašantis siluetas', '10. Ratlankis', '11. Poliravimo mašinėlė'
 ];
 
-const FB_PAGE = "https://facebook.com";
-const IG_PAGE = "https://instagram.com";
-const FB_MSG = "https://m.me";
-const IG_MSG = "https://ig.me";
+const USER = "mukodetailing";
+const FB_PAGE = `https://facebook.com{USER}`;
+const IG_PAGE = `https://instagram.com{USER}/`;
+const FB_MSG = `https://m.me{USER}`;
+const IG_MSG = `https://ig.me{USER}`;
 
 export default function Home() {
   const [selectedShape, setSelectedShape] = useState(SHAPES[0]);

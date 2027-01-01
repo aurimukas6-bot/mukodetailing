@@ -20,8 +20,8 @@ const SHAPES = [
 
 const SLASH = "/";
 const USER = "mukodetailing";
-const FB_PAGE = "https://facebook.com" + SLASH + USER;
-const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
+const FB_PAGE = "https://www.facebook.com" + SLASH + USER;
+const IG_PAGE = "https://www.instagram.com" + SLASH + USER + SLASH;
 const FB_MSG = FB_PAGE;
 const IG_MSG = IG_PAGE;
 

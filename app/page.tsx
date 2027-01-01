@@ -19,10 +19,10 @@ const SHAPES = [
 ];
 
 const USER = "mukodetailing";
-const FB_PAGE = `https://facebook.com{USER}`;
-const IG_PAGE = `https://instagram.com{USER}/`;
-const FB_MSG = `https://m.me{USER}`;
-const IG_MSG = `https://ig.me{USER}`;
+const FB_PAGE = "https://facebook.com" + USER;
+const IG_PAGE = "https://instagram.com" + USER + "/";
+const FB_MSG = "https://m.me" + USER;
+const IG_MSG = "https://ig.me" + USER;
 
 export default function Home() {
   const [selectedShape, setSelectedShape] = useState(SHAPES[0]);

@@ -25,7 +25,6 @@ const IG_PAGE = "https://www.instagram.com" + SLASH + USER + SLASH;
 const FB_MSG = FB_PAGE;
 const IG_MSG = IG_PAGE;
 
-
 export default function Home() {
   const [selectedShape, setSelectedShape] = useState(SHAPES[0]);
   const [carModel, setCarModel] = useState('');
@@ -58,7 +57,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
-            <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-50">
+      <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center">
             <img src="/logo.png" alt="MukO detailing" className="h-14 md:h-16 w-auto object-contain" />
@@ -83,10 +82,7 @@ export default function Home() {
           ✓ {copiedMsg}
         </div>
       )}
-
-      </header>
-
-      <section id="galerija" className="py-14 px-4 max-w-6xl mx-auto">
+      <section id="galerija" className="py-12 px-4 max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija</h2>
@@ -218,7 +214,8 @@ export default function Home() {
 
       <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-5">
         <img src="/logo.png" alt="MukO detailing" className="h-10 mx-auto object-contain opacity-80" />
-                <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
+        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
+        <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
           <a href={FB_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Facebook: mukodetailing</a>
           <a href={IG_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Instagram: @mukodetailing</a>
           <button onClick={handleShare} className="underline hover:text-white cursor-pointer">🔗 Dalintis programėle</button>

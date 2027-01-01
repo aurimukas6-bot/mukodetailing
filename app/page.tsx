@@ -24,11 +24,6 @@ export default function Home() {
           <div className="font-black text-xl tracking-wider uppercase">
             <span className="text-white">Muk<span className="text-zinc-400">O</span></span> <span className="text-zinc-400 font-light text-base">detailing</span>
           </div>
-          <div className="hidden md:flex gap-8 text-sm text-zinc-400">
-            <a href="#darbai" className="hover:text-white">Darbai</a>
-            <a href="#paslaugos" className="hover:text-white">Paslaugos</a>
-            <a href="#kvapukai" className="hover:text-white">Kvapukai</a>
-          </div>
           <div className="flex gap-2">
             <a href="https://instagram.com" target="_blank" rel="noreferrer" className="bg-zinc-900 border border-zinc-700 px-3 py-1.5 rounded-lg text-xs">Instagram</a>
             <a href="https://facebook.com" target="_blank" rel="noreferrer" className="bg-white text-black px-3 py-1.5 rounded-lg text-xs font-bold">Facebook</a>
@@ -47,7 +42,6 @@ export default function Home() {
           </div>
         </div>
       </header>
-
       <section id="darbai" className="py-16 px-4 max-w-5xl mx-auto">
         <h2 className="text-2xl md:text-3xl font-bold mb-2">Atlikti darbai ir rezultatai</h2>
         <p className="text-zinc-400 text-sm mb-6">↔ Stumdykite slankiklį, kad pamatytumėte skirtumą prieš ir po</p>
@@ -64,12 +58,12 @@ export default function Home() {
             </div>
             <input type="range" min="0" max="100" value={pos} onChange={(e) => setPos(Number(e.target.value))} className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
           </div>
-          <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-zinc-900">
+          <div className="p-5 flex justify-between items-center border-t border-zinc-900">
             <div>
               <h3 className="font-bold">Kėbulo atnaujinimas ir detalių paruošimas</h3>
               <p className="text-xs text-zinc-400">Daugiau darbų nuotraukų rasite mūsų Instagram ir Facebook paskyrose.</p>
             </div>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 px-3 py-2 rounded-lg shrink-0">@mukodetailing →</a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 px-3 py-2 rounded-lg">@mukodetailing →</a>
           </div>
         </div>
       </section>
@@ -118,13 +112,11 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-4">
-        <div className="font-black text-lg tracking-wider uppercase">
-          <span className="text-white">Muk<span className="text-zinc-400">O</span></span> <span className="text-zinc-500 font-light text-sm">detailing</span>
-        </div>
+        <div className="font-black text-lg uppercase">Muk<span className="text-zinc-400">O</span> <span className="text-zinc-500 font-light text-sm">detailing</span></div>
         <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
-        <div className="flex justify-center gap-4 pt-2">
-                    <a href="https://facebook.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Facebook: mukodetailing</a>
-          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-white text-sm underline">Instagram: @mukodetailing</a>
+        <div className="flex justify-center gap-4 text-sm text-zinc-400">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="underline">Facebook: mukodetailing</a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="underline">Instagram: @mukodetailing</a>
         </div>
         <p className="text-xs text-zinc-600 pt-4">© 2027 MukO detailing. Visos teisės saugomos.</p>
       </footer>

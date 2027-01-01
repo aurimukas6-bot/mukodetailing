@@ -1,0 +1,16 @@
+{
+  "name": "MukO detailing",
+  "short_name": "MukO",
+  "description": "Automobilių estetika, remontas ir kvapukai Lentvaryje",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

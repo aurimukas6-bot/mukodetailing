@@ -22,8 +22,8 @@ const SLASH = "/";
 const USER = "mukodetailing";
 const FB_PAGE = "https://facebook.com" + SLASH + USER;
 const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
-const FB_MSG = "https://m.me" + SLASH + USER;
-const IG_MSG = "https://ig.me" + SLASH + "m" + SLASH + USER;
+const FB_MSG = FB_PAGE;
+const IG_MSG = IG_PAGE;
 
 
 export default function Home() {

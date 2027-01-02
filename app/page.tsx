@@ -20,8 +20,8 @@ const SHAPES = [
 
 const SLASH = "/";
 const USER = "mukodetailing";
-const FB_PAGE = "https://facebook.com" + SLASH + USER;
-const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
+const FB_PAGE = "https://www.facebook.com" + SLASH + USER;
+const IG_PAGE = "https://www.instagram.com" + SLASH + USER + SLASH;
 const FB_MSG = FB_PAGE;
 const IG_MSG = IG_PAGE;
 
@@ -32,7 +32,7 @@ export default function Home() {
   const [copiedMsg, setCopiedMsg] = useState('');
 
   const handleShare = async () => {
-       const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mukodetailing-p4tm-rho.' + 'vercel.app';
+    const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mukodetailing-p4tm-rho.' + 'vercel.app';
     if (navigator.share) {
       try {
         await navigator.share({
@@ -55,7 +55,8 @@ export default function Home() {
     setTimeout(() => setCopiedMsg(''), 4000);
   };
   return (
-         <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-50">
+    <div className="min-h-screen bg-black text-zinc-100 font-sans">
+      <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-28 md:h-32 flex items-center justify-between">
           <div className="flex items-center">
             <img src="/logo.png" alt="MukO detailing" className="h-24 md:h-28 w-auto object-contain" />

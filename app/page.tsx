@@ -178,13 +178,15 @@ export default function Home() {
             <a href="#kvapukai" className="hover:text-amber-400 transition">Kvapukai</a>
           </div>
           <div className="flex gap-2">
-            <a href={`tel:${PHONE_NUM}`} className="bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-xs text-amber-300 font-bold transition">
-              📞 Skambinti
-            </a>
             <button onClick={handleShare} className="bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-xs text-zinc-200 transition cursor-pointer">
               🔗 Dalintis
             </button>
-            <a href={FB_MSG} target="_blank" rel="noreferrer" className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-lg shadow-amber-500/20 transition">Messenger</a>
+            <a href={IG_PAGE} target="_blank" rel="noreferrer" className="bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-xs text-white transition">
+              Instagram
+            </a>
+            <a href={FB_PAGE} target="_blank" rel="noreferrer" className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-lg shadow-amber-500/20 transition">
+              Facebook
+            </a>
           </div>
         </div>
       </nav>

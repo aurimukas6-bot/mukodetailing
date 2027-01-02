@@ -352,8 +352,20 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="bg-black/70 border border-white/10 p-4 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-4">
+                   <div className="bg-black/70 border border-white/10 p-4 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-4">
             <div className="text-xs text-zinc-300">
+              💡 Paspaudus mygtuką, telefono žinučių programėlėje <strong>automatiškai įsirašys visas užpildytas tekstas</strong> – beliks tik paspausti <strong>Siųsti</strong> (ten pat galėsite pridėti ir defekto nuotrauką).
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <a href={smsHref} onClick={copyServiceRegText} className="text-xs bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold px-5 py-3 rounded-xl shadow-md transition">
+                📱 Siųsti SMS registraciją
+              </a>
+              <a href={`tel:${PHONE_NUM}`} className="text-xs bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition">
+                📞 Skambinti: +370 645 11778
+              </a>
+            </div>
+          </div>
+ <div className="text-xs text-zinc-300">
               💡 Paspaudus <strong>Messenger</strong>, žinutės tekstas bus nukopijuotas (tiesiog įklijuokite ir prisekite foto), o paspaudus <strong>SMS</strong> – tekstas įsirašys pats!
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">

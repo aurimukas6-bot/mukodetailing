@@ -206,7 +206,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16 relative flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl text-center lg:text-left">
             <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 rounded-full">
-              📍 Lentvaris • Trakų raj. • 📞 +370 645 51178
+              📍 Lentvaris • Trakų raj. • 📞 +370 645 11778
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Automobilių estetika, remontas ir <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">individualūs kvapukai</span>

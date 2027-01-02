@@ -375,6 +375,49 @@ export default function Home() {
                 <button type="button" onClick={copyOrderText} className="text-xs bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
                   📋 Kopijuoti užsakymą
                 </button>
-                <a href={FB_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-lg">
-                  Siųsti per Facebook
+                               <a href={IG_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-zinc-950 border border-zinc-700 text-white font-semibold px-4 py-2.5 rounded-lg">
+                  Siųsti per Instagram
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="duk" className="py-12 px-4 max-w-4xl mx-auto">
+        <h2 className="text-2xl font-bold mb-6 text-center">Dažniausiai užduodami klausimai</h2>
+        <div className="space-y-3">
+          {FAQS.map((faq, idx) => (
+            <div key={idx} className="bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                className="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-sm text-white cursor-pointer"
+              >
+                <span>{faq.q}</span>
+                <span className="text-zinc-400">{openFaq === idx ? '−' : '+'}</span>
+              </button>
+              {openFaq === idx && (
+                <div className="px-6 pb-4 text-xs text-zinc-400 leading-relaxed border-t border-zinc-900 pt-3">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-5">
+        <img src="/logo.png" alt="MukO detailing" className="h-12 mx-auto object-contain opacity-80" />
+        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
+        <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
+          <a href={FB_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Facebook: mukodetailing</a>
+          <a href={IG_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Instagram: @mukodetailing</a>
+          <button onClick={handleShare} className="underline hover:text-white cursor-pointer">🔗 Dalintis programėle</button>
+        </div>
+        <p className="text-xs text-zinc-600 pt-2">© 2027 MukO detailing. Visos teisės saugomos.</p>
+      </footer>
+    </div>
+  );
+}
+

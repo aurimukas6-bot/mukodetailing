@@ -154,9 +154,9 @@ export default function Home() {
             <img src="/logo.png" alt="MukO detailing" className="h-24 md:h-28 w-auto object-contain" />
           </div>
           <div className="hidden md:flex gap-8 text-sm text-zinc-400">
-            <a href="#pries-po" className="hover:text-white">Prieš ir Po</a>
-            <a href="#galerija" className="hover:text-white">Darbų galerija</a>
             <a href="#paslaugos" className="hover:text-white">Paslaugos</a>
+            <a href="#galerija" className="hover:text-white">Darbų galerija</a>
+            <a href="#pries-po" className="hover:text-white">Prieš ir Po</a>
             <a href="#kvapukai" className="hover:text-white">Kvapukai</a>
           </div>
           <div className="flex gap-2">
@@ -182,7 +182,68 @@ export default function Home() {
         </div>
       )}
 
-      <section id="pries-po" className="py-12 px-4 max-w-5xl mx-auto">
+      <section id="paslaugos" className="py-12 px-4 max-w-6xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold text-white">Atliekami darbai</h2>
+            <p className="text-zinc-400 text-sm mt-1">Dėl konkretaus darbo apimties ir laiko parašykite mums per Facebook arba Instagram.</p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a href={FB_PAGE} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl">Facebook puslapis →</a>
+            <a href={IG_PAGE} target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 text-white px-4 py-2.5 rounded-xl">Instagram profilis →</a>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {SERVICES.map((item, idx) => (
+            <div key={idx} className="bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-zinc-600 transition relative">
+              {item.price && (
+                <span className="absolute top-3 right-3 bg-emerald-500 text-black text-xs font-extrabold px-3 py-1 rounded-full shadow-lg">
+                  {item.price}
+                </span>
+              )}
+              <img src={item.img} alt={item.title} onClick={() => setZoomImg(item.img)} className="w-full h-44 object-cover border-b border-zinc-900 cursor-zoom-in" />
+              <div className="p-5 flex-1">
+                <h3 className="font-bold mb-2 text-white">{item.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="galerija" className="py-16 px-4 bg-zinc-950 border-y border-zinc-900">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija ({GALLERY_PHOTOS.length})</h2>
+            <p className="text-zinc-400 text-sm mt-1">Pavyzdžiai iš mūsų studijos Lentvaryje (paspauskite ant nuotraukos, kad padidintumėte per visą ekraną).</p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {visiblePhotos.map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt={`Atliktas darbas ${i + 1}`}
+                onClick={() => setZoomImg(src)}
+                className="w-full h-56 sm:h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-500 transition cursor-zoom-in"
+              />
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllGallery(!showAllGallery)}
+              className="bg-black hover:bg-zinc-900 border border-zinc-700 text-white text-xs font-bold px-6 py-3 rounded-xl cursor-pointer"
+            >
+              {showAllGallery ? 'Suskleisti galeriją ↑' : `Rodyti visus darbus (${GALLERY_PHOTOS.length}) ↓`}
+            </button>
+          </div>
+        </div>
+      </section>
+
+            <section id="pries-po" className="py-16 px-4 max-w-5xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
           <div>
             <span className="text-xs uppercase tracking-widest text-emerald-400 font-bold">Rezultatai gyvai</span>
@@ -248,65 +309,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="galerija" className="py-12 px-4 max-w-6xl mx-auto border-t border-zinc-900">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija ({GALLERY_PHOTOS.length})</h2>
-            <p className="text-zinc-400 text-sm mt-1">Paspauskite ant bet kurios nuotraukos, kad padidintumėte per visą ekraną.</p>
-          </div>
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <a href={FB_PAGE} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl">Facebook puslapis →</a>
-            <a href={IG_PAGE} target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-zinc-700 text-white px-4 py-2.5 rounded-xl">Instagram profilis →</a>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {visiblePhotos.map((src, i) => (
-            <img
-              key={i}
-              src={src}
-              alt={`Atliktas darbas ${i + 1}`}
-              onClick={() => setZoomImg(src)}
-              className="w-full h-56 sm:h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-500 transition cursor-zoom-in"
-            />
-          ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <button
-            type="button"
-            onClick={() => setShowAllGallery(!showAllGallery)}
-            className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white text-xs font-bold px-6 py-3 rounded-xl cursor-pointer"
-          >
-            {showAllGallery ? 'Suskleisti galeriją ↑' : `Rodyti visus darbus (${GALLERY_PHOTOS.length}) ↓`}
-          </button>
-        </div>
-      </section>
-
-            <section id="paslaugos" className="py-16 px-4 bg-zinc-950 border-y border-zinc-900">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold mb-2">Atliekami darbai</h2>
-          <p className="text-zinc-400 text-sm mb-10">Dėl konkretaus darbo apimties ir laiko parašykite mums per Facebook arba Instagram.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SERVICES.map((item, idx) => (
-              <div key={idx} className="bg-black border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-zinc-600 transition relative">
-                {item.price && (
-                  <span className="absolute top-3 right-3 bg-emerald-500 text-black text-xs font-extrabold px-3 py-1 rounded-full shadow-lg">
-                    {item.price}
-                  </span>
-                )}
-                <img src={item.img} alt={item.title} onClick={() => setZoomImg(item.img)} className="w-full h-44 object-cover border-b border-zinc-900 cursor-zoom-in" />
-                <div className="p-5 flex-1">
-                  <h3 className="font-bold mb-2 text-white">{item.title}</h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
+      <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto border-t border-zinc-900">
         <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 md:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
             <div>

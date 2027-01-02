@@ -92,7 +92,7 @@ const FAQS = [
 
 const SLASH = "/";
 const USER = "mukodetailing";
-const PHONE_NUM = "+37064551178";
+const PHONE_NUM = "+37064511778";
 const FB_PAGE = "https://facebook.com" + SLASH + USER;
 const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
 const FB_MSG = "https://m.me" + SLASH + USER;

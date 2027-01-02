@@ -114,8 +114,8 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleShare = async () => {
-    const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mukodetailing-p4tm-rho.' + 'vercel.app';
-    if (navigator.share) {
+        const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mukodetailing.lt';
+ if (navigator.share) {
       try {
         await navigator.share({
           title: 'MukO detailing | Lentvaris',

@@ -668,7 +668,7 @@ export default function Home() {
 
       <footer className="border-t border-white/10 py-12 px-4 text-center space-y-5 bg-zinc-950/60">
         <img src="/logo.png" alt="MukO detailing" className="h-14 mx-auto object-contain opacity-90" />
-        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj. • 📞 +370 645 51178</div>
+        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj. • 📞 +370 645 11778</div>
         <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
           <a href={FB_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-amber-400 transition">Facebook: mukodetailing</a>
           <a href={IG_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-amber-400 transition">Instagram: @mukodetailing</a>

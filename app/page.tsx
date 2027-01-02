@@ -32,7 +32,7 @@ export default function Home() {
   const [copiedMsg, setCopiedMsg] = useState('');
 
   const handleShare = async () => {
-    const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://vercel.app';
+       const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mukodetailing-p4tm-rho.' + 'vercel.app';
     if (navigator.share) {
       try {
         await navigator.share({

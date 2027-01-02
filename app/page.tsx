@@ -18,10 +18,17 @@ const SHAPES = [
   '8. Šešiakampis', '9. Lašantis siluetas', '10. Ratlankis', '11. Poliravimo mašinėlė'
 ];
 
+const FAQS = [
+  { q: 'Kur tiksliai esate įsikūrę ir kaip užsiregistruoti?', a: 'Esame įsikūrę Lentvaryje (Trakų raj.). Dėl konkretaus atvykimo laiko ir tikslaus adreso parašykite mums žinutę per Facebook arba Instagram.' },
+  { q: 'Kiek laiko užtrunka lempų poliravimas ar salono valymas?', a: 'Žibintų poliravimas paprastai užtrunka apie 1–1,5 val., o sausas salono valymas – 2–3 val., priklausomai nuo automobilio būklės.' },
+  { q: 'Kaip vyksta sezoninis ratų keitimas ir saugojimas?', a: 'Keičiame paruoštus (jau subalansuotus) sezoninius ratus be balansavimo paslaugos. Taip pat galite palikti savo ratų komplektą saugoti pas mus iki kito sezono.' },
+  { q: 'Per kiek laiko pagaminate individualius kvapukus?', a: 'Pagal jūsų pasirinktą formą, automobilio modelį ir spalvą kvapukus pagaminame per 1–3 darbo dienas. Galime perduoti Lentvaryje arba išsiųsti paštomatu.' },
+];
+
 const SLASH = "/";
 const USER = "mukodetailing";
-const FB_PAGE = "https://www.facebook.com" + SLASH + USER;
-const IG_PAGE = "https://www.instagram.com" + SLASH + USER + SLASH;
+const FB_PAGE = "https://facebook.com" + SLASH + USER;
+const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
 const FB_MSG = FB_PAGE;
 const IG_MSG = IG_PAGE;
 
@@ -30,6 +37,8 @@ export default function Home() {
   const [carModel, setCarModel] = useState('');
   const [color, setColor] = useState('Mėlyna');
   const [copiedMsg, setCopiedMsg] = useState('');
+  const [zoomImg, setZoomImg] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleShare = async () => {
     const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://mukodetailing-p4tm-rho.' + 'vercel.app';
@@ -56,7 +65,7 @@ export default function Home() {
   };
   return (
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
-      <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-50">
+      <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 h-28 md:h-32 flex items-center justify-between">
           <div className="flex items-center">
             <img src="/logo.png" alt="MukO detailing" className="h-24 md:h-28 w-auto object-contain" />
@@ -65,6 +74,7 @@ export default function Home() {
             <a href="#galerija" className="hover:text-white">Atlikti darbai</a>
             <a href="#paslaugos" className="hover:text-white">Paslaugos</a>
             <a href="#kvapukai" className="hover:text-white">Kvapukai</a>
+            <a href="#duk" className="hover:text-white">D.U.K.</a>
           </div>
           <div className="flex gap-2">
             <button onClick={handleShare} className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-3 py-1.5 rounded-lg text-xs text-zinc-200 cursor-pointer">
@@ -76,6 +86,13 @@ export default function Home() {
         </div>
       </nav>
 
+      {zoomImg && (
+        <div onClick={() => setZoomImg(null)} className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 cursor-zoom-out">
+          <button onClick={() => setZoomImg(null)} className="absolute top-5 right-5 bg-zinc-800 text-white w-10 h-10 rounded-full font-bold text-lg cursor-pointer">✕</button>
+          <img src={zoomImg} alt="Padidinta nuotrauka" className="max-w-full max-h-[90vh] rounded-2xl object-contain border border-zinc-700" />
+        </div>
+      )}
+
       {copiedMsg && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-600 text-white text-xs font-bold px-5 py-3 rounded-full shadow-2xl">
           ✓ {copiedMsg}
@@ -86,7 +103,7 @@ export default function Home() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija</h2>
-            <p className="text-zinc-400 text-sm mt-1">Pavyzdžiai iš mūsų studijos Lentvaryje. Sekite ir rašykite mums socialiniuose tinkluose.</p>
+            <p className="text-zinc-400 text-sm mt-1">Pavyzdžiai iš mūsų studijos Lentvaryje (paspauskite ant nuotraukos, kad padidintumėte).</p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <a href={FB_PAGE} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl">Facebook puslapis →</a>
@@ -95,10 +112,15 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <img src="/darbas1.jpg" alt="Atliktas darbas 1" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
-          <img src="/darbas2.jpg" alt="Atliktas darbas 2" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
-          <img src="/darbas3.jpg" alt="Atliktas darbas 3" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
-          <img src="/darbas4.jpg" alt="Atliktas darbas 4" className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-600 transition" />
+          {['/darbas1.jpg', '/darbas2.jpg', '/darbas3.jpg', '/darbas4.jpg'].map((src, i) => (
+            <img
+              key={i}
+              src={src}
+              alt={`Atliktas darbas ${i + 1}`}
+              onClick={() => setZoomImg(src)}
+              className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-500 transition cursor-zoom-in"
+            />
+          ))}
         </div>
       </section>
 
@@ -109,7 +131,7 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SERVICES.map((item, idx) => (
               <div key={idx} className="bg-black border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-zinc-600 transition">
-                <img src={item.img} alt={item.title} className="w-full h-40 object-cover border-b border-zinc-900" />
+                <img src={item.img} alt={item.title} onClick={() => setZoomImg(item.img)} className="w-full h-40 object-cover border-b border-zinc-900 cursor-zoom-in" />
                 <div className="p-5 flex-1">
                   <h3 className="font-bold mb-2 text-white">{item.title}</h3>
                   <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
@@ -123,20 +145,20 @@ export default function Home() {
         <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-8">
           <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Firminė atributika</span>
           <h2 className="text-2xl md:text-3xl font-bold mt-1 mb-2">Automobilių kvapukai pagal šablonus</h2>
-          <p className="text-zinc-400 text-sm mb-8">Peržiūrėkite šablonus ir paspauskite ant norimos formos apačioje:</p>
+          <p className="text-zinc-400 text-sm mb-8">Paspauskite ant šablono nuotraukos norėdami ją padidinti, o žemiau pasirinkite formą:</p>
           
           <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-black border border-zinc-800 rounded-2xl p-4 text-center">
+            <div onClick={() => setZoomImg('/sablonai1.png')} className="bg-black border border-zinc-800 hover:border-zinc-600 rounded-2xl p-4 text-center cursor-zoom-in">
               <img src="/sablonai1.png" alt="11 firminių formų" className="w-full h-auto rounded-xl object-contain" />
-              <p className="text-xs text-zinc-300 mt-3 font-semibold">1. Firminių formų šablonai (11 variantų)</p>
+              <p className="text-xs text-zinc-300 mt-3 font-semibold">1. Firminių formų šablonai (11 variantų) 🔍</p>
             </div>
-            <div className="bg-black border border-zinc-800 rounded-2xl p-4 text-center">
+            <div onClick={() => setZoomImg('/sablonai2.png')} className="bg-black border border-zinc-800 hover:border-zinc-600 rounded-2xl p-4 text-center cursor-zoom-in">
               <img src="/sablonai2.png" alt="Audi modeliai" className="w-full h-auto rounded-xl object-contain" />
-              <p className="text-xs text-zinc-300 mt-3 font-semibold">2. Vardiniai su modeliu (pvz., Audi S / RS)</p>
+              <p className="text-xs text-zinc-300 mt-3 font-semibold">2. Vardiniai su modeliu (pvz., Audi S / RS) 🔍</p>
             </div>
-            <div className="bg-black border border-zinc-800 rounded-2xl p-4 text-center">
+            <div onClick={() => setZoomImg('/sablonai3.png')} className="bg-black border border-zinc-800 hover:border-zinc-600 rounded-2xl p-4 text-center cursor-zoom-in">
               <img src="/sablonai3.png" alt="VW Multivan spalvos" className="w-full h-auto rounded-xl object-contain" />
-              <p className="text-xs text-zinc-300 mt-3 font-semibold">3. Individualus dizainas ir spalvos (pvz., VW)</p>
+              <p className="text-xs text-zinc-300 mt-3 font-semibold">3. Individualus dizainas ir spalvos (pvz., VW) 🔍</p>
             </div>
           </div>
 
@@ -213,8 +235,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="duk" className="py-12 px-4 max-w-4xl mx-auto">
+        <h2 className="text-2xl font-bold mb-6 text-center">Dažniausiai užduodami klausimai</h2>
+        <div className="space-y-3">
+          {FAQS.map((faq, idx) => (
+            <div key={idx} className="bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                className="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-sm text-white cursor-pointer"
+              >
+                <span>{faq.q}</span>
+                <span className="text-zinc-400">{openFaq === idx ? '−' : '+'}</span>
+              </button>
+              {openFaq === idx && (
+                <div className="px-6 pb-4 text-xs text-zinc-400 leading-relaxed border-t border-zinc-900 pt-3">
+                  {faq.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
       <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-5">
-        <img src="/logo.png" alt="MukO detailing" className="h-10 mx-auto object-contain opacity-80" />
+        <img src="/logo.png" alt="MukO detailing" className="h-12 mx-auto object-contain opacity-80" />
         <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
         <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
           <a href={FB_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Facebook: mukodetailing</a>

@@ -85,7 +85,7 @@ const AROMAS = [
 ];
 
 const FAQS = [
-  { q: 'Kur tiksliai esate įsikūrę ir kaip užsiregistruoti?', a: 'Esame įsikūrę Lentvaryje (Trakų raj.). Dėl konkretaus atvykimo laiko ir tikslaus adreso užpildykite registracijos formą arba parašykite mums žinutę.' },
+  { q: 'Kur tiksliai esate įsikūrę ir kaip užsiregistruoti?', a: 'Esame įsikūrę Lentvaryje (Trakų raj.). Dėl konkretaus atvykimo laiko ir tikslaus adreso užpildykite registracijos formą arba paskambinkite telefonu +370 645 11778.' },
   { q: 'Kiek laiko užtrunka lempų poliravimas ar salono valymas?', a: 'Žibintų poliravimas paprastai užtrunka apie 1–1,5 val., o sausas salono valymas – 2–3 val., priklausomai nuo automobilio būklės.' },
   { q: 'Kaip vyksta sezoninis ratų keitimas ir saugojimas?', a: 'Keičiame paruoštus (jau subalansuotus) sezoninius ratus be balansavimo paslaugos. Taip pat galite palikti savo ratų komplektą saugoti pas mus iki kito sezono.' },
 ];
@@ -138,12 +138,12 @@ export default function Home() {
   };
 
   const formattedDate = regDate ? regDate.replace('T', ' ') : '';
-  const serviceMessageText = `Sveiki! Norėčiau užsiregistruoti MukO detailing:\n• Paslauga: ${regService}${regName ? `\n• Vardas: ${regName}` : ''}${regPhone ? `\n• Tel. nr.: ${regPhone}` : ''}${regCar ? `\n• Automobilis: ${regCar}` : ''}${formattedDate ? `\n• Data ir laikas: ${formattedDate}` : ''}${regNote ? `\n• Komentaras: ${regNote}` : ''}\n(Prisegu automobilio / defekto nuotrauką įvertinimui)`;
+  const serviceMessageText = `Sveiki! Norėčiau užsiregistruoti MukO detailing:\n• Paslauga: ${regService}${regName ? `\n• Vardas: ${regName}` : ''}${regPhone ? `\n• Tel. nr.: ${regPhone}` : ''}${regCar ? `\n• Automobilis: ${regCar}` : ''}${formattedDate ? `\n• Data ir laikas: ${formattedDate}` : ''}${regNote ? `\n• Komentaras: ${regNote}` : ''}`;
 
   const copyServiceRegText = () => {
     navigator.clipboard.writeText(serviceMessageText);
-    setCopiedMsg('Užklausos tekstas nukopijuotas! Tiesiog įklijuokite (Paste) ir paspauskite Siųsti.');
-    setTimeout(() => setCopiedMsg(''), 5000);
+    setCopiedMsg('SMS tekstas paruoštas! Paspauskite Siųsti žinučių programėlėje.');
+    setTimeout(() => setCopiedMsg(''), 4500);
   };
 
   const smsHref = `sms:${PHONE_NUM}?body=${encodeURIComponent(serviceMessageText)}`;
@@ -172,7 +172,8 @@ export default function Home() {
           </a>
           <div className="hidden md:flex gap-8 text-sm font-medium text-zinc-400">
             <a href="#paslaugos" className="hover:text-amber-400 transition">Paslaugos</a>
-            <a href="#galerija" className="hover:text-amber-400 transition">Darbų galerija</a>
+            <a href="#registracija" className="hover:text-amber-400 transition">Registracija</a>
+            <a href="#galerija" className="hover:text-amber-400 transition">Galerija</a>
             <a href="#pries-po" className="hover:text-amber-400 transition">Prieš ir Po</a>
             <a href="#kvapukai" className="hover:text-amber-400 transition">Kvapukai</a>
           </div>
@@ -275,11 +276,11 @@ export default function Home() {
 
         <div id="registracija" className="mt-10 bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-amber-400/30 rounded-3xl p-6 md:p-8 shadow-xl">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span className="text-xs uppercase tracking-widest text-amber-400 font-bold">Greita registracija ir įvertinimas</span>
-            <span className="text-xs text-zinc-400">📸 Galite pridėti defekto / automobilio foto žinutėje</span>
+            <span className="text-xs uppercase tracking-widest text-amber-400 font-bold">Greita registracija</span>
+            <span className="text-xs text-zinc-400">📱 Tiesioginė SMS žinutė arba skambutis</span>
           </div>
-          <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Užsiregistruokite darbams arba atsiųskite nuotrauką įvertinimui</h3>
-          <p className="text-xs text-zinc-400 mb-6">Įveskite savo vardą, telefono numerį, pasirinkite datą kalendoriuje ir išsiųskite tiesioginę žinutę per Messenger arba SMS.</p>
+          <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Užsiregistruokite darbams arba pasitarkite dėl kainos</h3>
+          <p className="text-xs text-zinc-400 mb-6">Įveskite savo vardą, telefono numerį, pasirinkite datą kalendoriuje ir išsiųskite tiesioginę SMS žinutę.</p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
             <div>
@@ -352,7 +353,7 @@ export default function Home() {
             </div>
           </div>
 
-                   <div className="bg-black/70 border border-white/10 p-4 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="bg-black/70 border border-white/10 p-4 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-4">
             <div className="text-xs text-zinc-300">
               💡 Paspaudus mygtuką, telefono žinučių programėlėje <strong>automatiškai įsirašys visas užpildytas tekstas</strong> – beliks tik paspausti <strong>Siųsti</strong> (ten pat galėsite pridėti ir defekto nuotrauką).
             </div>
@@ -362,21 +363,6 @@ export default function Home() {
               </a>
               <a href={`tel:${PHONE_NUM}`} className="text-xs bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-5 py-3 rounded-xl transition">
                 📞 Skambinti: +370 645 11778
-              </a>
-            </div>
-          </div>
- <div className="text-xs text-zinc-300">
-              💡 Paspaudus <strong>Messenger</strong>, žinutės tekstas bus nukopijuotas (tiesiog įklijuokite ir prisekite foto), o paspaudus <strong>SMS</strong> – tekstas įsirašys pats!
-            </div>
-            <div className="flex flex-wrap gap-2 shrink-0">
-              <a href={FB_MSG} onClick={copyServiceRegText} target="_blank" rel="noreferrer" className="text-xs bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold px-4 py-2.5 rounded-xl shadow-md">
-                💬 Siųsti į Messenger + Foto
-              </a>
-              <a href={smsHref} onClick={copyServiceRegText} className="text-xs bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold px-4 py-2.5 rounded-xl transition">
-                📱 Siųsti tiesioginę SMS
-              </a>
-              <a href={IG_MSG} onClick={copyServiceRegText} target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-white/20 hover:border-white/40 text-white font-semibold px-4 py-2.5 rounded-xl transition">
-                Instagram
               </a>
             </div>
           </div>
@@ -599,7 +585,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-6 pt-6 border-t border-white/10">
+                        <div className="grid sm:grid-cols-2 gap-6 pt-6 border-t border-white/10">
               <div>
                 <h3 className="font-bold text-white mb-3 text-sm">3 žingsnis: Pasirinkite akcento spalvą</h3>
                 <div className="flex flex-wrap gap-2">
@@ -643,7 +629,6 @@ export default function Home() {
                   📋 Kopijuoti užsakymą
                 </button>
                 <a href={FB_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold px-4 py-2.5 rounded-lg shadow-md">
-                  Siųsti per Messenger
                   Siųsti per Messenger
                 </a>
                 <a href={IG_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-black border border-white/20 hover:border-white/40 text-white font-semibold px-4 py-2.5 rounded-lg transition">

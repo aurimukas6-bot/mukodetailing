@@ -3,7 +3,8 @@ import React, { useState } from 'react';
 
 const SERVICES = [
   { img: '/paslauga1.jpg', title: 'Sausas salono valymas', desc: 'Kruopštus salono dulkių, kilimėlių, panelės ir sunkiai pasiekiamų vietų išvalymas.' },
-  { img: '/paslauga2.jpg', title: 'Lempų poliravimas', desc: 'Pageltusių ir subraižytų žibintų atnaujinimas, skaidrumo ir apšvietimo atstatymas.' },
+  { img: '/paslauga2.jpg', title: 'Lempų poliravimas', price: '40 €', desc: 'Pageltusių ir subraižytų žibintų atnaujinimas, skaidrumo ir apšvietimo atstatymas.' },
+  { img: '/paslauga1.jpg', title: 'Dviejų etapų poliravimas', price: 'nuo 150 €', desc: 'Gilus kėbulo įbrėžimų šalinimas ir maksimalaus blizgesio atstatymas dviem etapais.' },
   { img: '/paslauga3.jpg', title: 'Ratų kosmetinis remontas', desc: 'Ratlankių pabraižymų tvarkymas, atnaujinimas ir estetinės išvaizdos grąžinimas.' },
   { img: '/paslauga4.jpg', title: 'Smulkūs dažymo darbai', desc: 'Lokalių kėbulo defektų, įbrėžimų ir smulkių pažeidimų paruošimas bei dažymas.' },
   { img: '/paslauga5.jpg', title: 'Tiuning elementų montavimas', desc: 'Spoilerių, slenksčių, grotelių ir kitų išorės ar vidaus stiliaus detalių montavimas.' },
@@ -11,6 +12,7 @@ const SERVICES = [
   { img: '/paslauga7.jpg', title: 'Smulkūs remonto darbai', desc: 'Įvairūs kasdieniai automobilio techniniai ir eksploataciniai tvarkymo darbai.' },
   { img: '/paslauga8.jpg', title: 'Sezoninis ratų keitimas ir saugojimas', desc: 'Paruoštų sezoninių ratų keitimas (be balansavimo) su galimybe juos saugoti pas mus.' },
 ];
+
 
 const TEMPLATES = [
   { id: 1, img: '/sablonas1.png', name: '#1 BMW (Mėlynas)' },

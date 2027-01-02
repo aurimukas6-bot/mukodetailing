@@ -13,7 +13,6 @@ const SERVICES = [
   { img: '/paslauga8.jpg', title: 'Sezoninis ratų keitimas ir saugojimas', desc: 'Paruoštų sezoninių ratų keitimas (be balansavimo) su galimybe juos saugoti pas mus.' },
 ];
 
-
 const TEMPLATES = [
   { id: 1, img: '/sablonas1.png', name: '#1 BMW (Mėlynas)' },
   { id: 2, img: '/sablonas2.png', name: '#2 Audi (Raudonas)' },
@@ -124,7 +123,7 @@ export default function Home() {
     const designPart = isCustomPhoto
       ? `Individualus dizainas su mano nuotrauka / tekstu${customNote ? ` (${customNote})` : ''}`
       : `Šablonas: ${selectedTemplate}`;
-    const text = `Sveiki! Norėčiau užsisakyti MukO detailing kvapuką:\n• Dizainas: ${designPart}\n• Aromatas: ${selectedAroma.name}${carModel ? `\n• Automobilio modelis: ${carModel}` : ''}\n• Spalva: ${color}`;
+    const text = `Sveiki! Norėčiau užsisakyti MukO detailing kvapuką:\n• Dizainas: ${designPart}\n• Aromatas: ${selectedAroma.name}${carModel ? `\n• Automobilio modelis: ${carModel}` : ''}\n• Spalva: ${color}\n• Kaina: 15 €`;
     navigator.clipboard.writeText(text);
     setCopiedMsg(isCustomPhoto
       ? 'Tekstas nukopijuotas! Įklijuokite jį į žinutę ir prisekite savo nuotrauką.'
@@ -197,10 +196,15 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Atliekami darbai</h2>
           <p className="text-zinc-400 text-sm mb-10">Dėl konkretaus darbo apimties ir laiko parašykite mums per Facebook arba Instagram.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {SERVICES.map((item, idx) => (
-              <div key={idx} className="bg-black border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-zinc-600 transition">
-                <img src={item.img} alt={item.title} onClick={() => setZoomImg(item.img)} className="w-full h-40 object-cover border-b border-zinc-900 cursor-zoom-in" />
+              <div key={idx} className="bg-black border border-zinc-800 rounded-2xl overflow-hidden flex flex-col hover:border-zinc-600 transition relative">
+                {item.price && (
+                  <span className="absolute top-3 right-3 bg-emerald-500 text-black text-xs font-extrabold px-3 py-1 rounded-full shadow-lg">
+                    {item.price}
+                  </span>
+                )}
+                <img src={item.img} alt={item.title} onClick={() => setZoomImg(item.img)} className="w-full h-44 object-cover border-b border-zinc-900 cursor-zoom-in" />
                 <div className="p-5 flex-1">
                   <h3 className="font-bold mb-2 text-white">{item.title}</h3>
                   <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
@@ -213,8 +217,15 @@ export default function Home() {
 
             <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
         <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 md:p-8">
-          <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Firminė atributika</span>
-          <h2 className="text-2xl md:text-3xl font-bold mt-1 mb-2">Susikurkite savo automobilio kvapuką</h2>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
+            <div>
+              <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Firminė atributika</span>
+              <h2 className="text-2xl md:text-3xl font-bold mt-1">Susikurkite savo automobilio kvapuką</h2>
+            </div>
+            <div className="bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 px-4 py-2 rounded-2xl text-sm font-extrabold">
+              Kaina: 15 € / vnt.
+            </div>
+          </div>
           <p className="text-zinc-400 text-sm mb-8">Pasirinkite vieną iš 34 paruoštų dizaino šablonų arba užsisakykite kvapuką su savo nuotrauka!</p>
 
           <div className="bg-black border border-zinc-800 p-5 md:p-6 rounded-2xl space-y-8">
@@ -358,7 +369,7 @@ export default function Home() {
             <div className="bg-zinc-900 border border-zinc-700 p-4 rounded-xl flex flex-col lg:flex-row items-center justify-between gap-4">
               <div className="text-xs text-zinc-300 space-y-1">
                 <div>Dizainas: <strong className="text-white">{isCustomPhoto ? '📸 Su Jūsų nuotrauka' : selectedTemplate}</strong> • Aromatas: <strong className="text-emerald-400">{selectedAroma.name}</strong></div>
-                <div>Spalva: <strong className="text-white">{color}</strong> {carModel && <>• Modelis: <strong className="text-white">{carModel}</strong></>}</div>
+                <div>Spalva: <strong className="text-white">{color}</strong> {carModel && <>• Modelis: <strong className="text-white">{carModel}</strong></>} • Kaina: <strong className="text-emerald-400">15 €</strong></div>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
                 <button type="button" onClick={copyOrderText} className="text-xs bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
@@ -367,48 +378,3 @@ export default function Home() {
                 <a href={FB_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-lg">
                   Siųsti per Facebook
                 </a>
-                <a href={IG_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-zinc-950 border border-zinc-700 text-white font-semibold px-4 py-2.5 rounded-lg">
-                  Siųsti per Instagram
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-           <section id="duk" className="py-12 px-4 max-w-4xl mx-auto">
-        <h2 className="text-2xl font-bold mb-6 text-center">Dažniausiai užduodami klausimai</h2>
-        <div className="space-y-3">
-          {FAQS.map((faq, idx) => (
-            <div key={idx} className="bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-sm text-white cursor-pointer"
-              >
-                <span>{faq.q}</span>
-                <span className="text-zinc-400">{openFaq === idx ? '−' : '+'}</span>
-              </button>
-              {openFaq === idx && (
-                <div className="px-6 pb-4 text-xs text-zinc-400 leading-relaxed border-t border-zinc-900 pt-3">
-                  {faq.a}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <footer className="border-t border-zinc-900 py-12 px-4 text-center space-y-5">
-        <img src="/logo.png" alt="MukO detailing" className="h-12 mx-auto object-contain opacity-80" />
-        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
-        <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
-          <a href={FB_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Facebook: mukodetailing</a>
-          <a href={IG_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-white">Instagram: @mukodetailing</a>
-          <button onClick={handleShare} className="underline hover:text-white cursor-pointer">🔗 Dalintis programėle</button>
-        </div>
-        <p className="text-xs text-zinc-600 pt-2">© 2027 MukO detailing. Visos teisės saugomos.</p>
-      </footer>
-    </div>
-  );
-}

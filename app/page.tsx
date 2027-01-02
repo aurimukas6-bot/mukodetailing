@@ -48,6 +48,7 @@ const TEMPLATES = [
   { id: 33, img: '/sablonas33.jpg', name: '#33 Korys su karūna (Auksinis)' },
   { id: 34, img: '/sablonas34.jpg', name: '#34 Lašantis Neon (Spalvotas)' },
 ];
+
 const COLORS = [
   { name: 'Kaip šablone', hex: 'linear-gradient(135deg, #3b82f6, #ef4444)' },
   { name: 'Raudona', hex: '#ef4444' },
@@ -128,7 +129,8 @@ export default function Home() {
       : 'Užsakymo tekstas nukopijuotas! Tiesiog įklijuokite (Paste) į žinutę.');
     setTimeout(() => setCopiedMsg(''), 4500);
   };
-  return (
+
+    return (
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
       <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 h-28 md:h-32 flex items-center justify-between">
@@ -206,7 +208,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
+
+            <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
         <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 md:p-8">
           <span className="text-xs uppercase tracking-widest text-zinc-400 font-semibold">Firminė atributika</span>
           <h2 className="text-2xl md:text-3xl font-bold mt-1 mb-2">Susikurkite savo automobilio kvapuką</h2>

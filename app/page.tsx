@@ -13,6 +13,14 @@ const SERVICES = [
   { img: '/paslauga8.jpg', title: 'Sezoninis ratų keitimas ir saugojimas', desc: 'Paruoštų sezoninių ratų keitimas (be balansavimo) su galimybe juos saugoti pas mus.' },
 ];
 
+const BEFORE_AFTER = Array.from({ length: 18 }, (_, i) => ({
+  id: i + 1,
+  before: `/darbaspries${i + 1}.jpg`,
+  after: `/darbaspo${i + 1}.jpg`,
+}));
+
+const GALLERY_PHOTOS = Array.from({ length: 22 }, (_, i) => `/darbas${i + 1}.jpg`);
+
 const TEMPLATES = [
   { id: 1, img: '/sablonas1.png', name: '#1 BMW (Mėlynas)' },
   { id: 2, img: '/sablonas2.png', name: '#2 Audi (Raudonas)' },
@@ -92,6 +100,10 @@ const FB_MSG = FB_PAGE;
 const IG_MSG = IG_PAGE;
 
 export default function Home() {
+  const [baIndex, setBaIndex] = useState(0);
+  const [sliderPos, setSliderPos] = useState(50);
+  const [showAllGallery, setShowAllGallery] = useState(false);
+
   const [selectedTemplate, setSelectedTemplate] = useState<string>(TEMPLATES[0].name);
   const [isCustomPhoto, setIsCustomPhoto] = useState<boolean>(false);
   const [customNote, setCustomNote] = useState<string>('');
@@ -131,6 +143,9 @@ export default function Home() {
     setTimeout(() => setCopiedMsg(''), 4500);
   };
 
+  const currentBA = BEFORE_AFTER[baIndex];
+  const visiblePhotos = showAllGallery ? GALLERY_PHOTOS : GALLERY_PHOTOS.slice(0, 8);
+
     return (
     <div className="min-h-screen bg-black text-zinc-100 font-sans">
       <nav className="border-b border-zinc-800 bg-black/95 sticky top-0 z-40">
@@ -139,10 +154,10 @@ export default function Home() {
             <img src="/logo.png" alt="MukO detailing" className="h-24 md:h-28 w-auto object-contain" />
           </div>
           <div className="hidden md:flex gap-8 text-sm text-zinc-400">
-            <a href="#galerija" className="hover:text-white">Atlikti darbai</a>
+            <a href="#pries-po" className="hover:text-white">Prieš ir Po</a>
+            <a href="#galerija" className="hover:text-white">Darbų galerija</a>
             <a href="#paslaugos" className="hover:text-white">Paslaugos</a>
             <a href="#kvapukai" className="hover:text-white">Kvapukai</a>
-            <a href="#duk" className="hover:text-white">D.U.K.</a>
           </div>
           <div className="flex gap-2">
             <button onClick={handleShare} className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-3 py-1.5 rounded-lg text-xs text-zinc-200 cursor-pointer">
@@ -167,11 +182,77 @@ export default function Home() {
         </div>
       )}
 
-      <section id="galerija" className="py-12 px-4 max-w-6xl mx-auto">
+      <section id="pries-po" className="py-12 px-4 max-w-5xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+          <div>
+            <span className="text-xs uppercase tracking-widest text-emerald-400 font-bold">Rezultatai gyvai</span>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-1">Prieš ir Po slankiklis ({BEFORE_AFTER.length} darbų)</h2>
+            <p className="text-zinc-400 text-sm mt-1">Traukite juostelę į kairę ir į dešinę, kad pamatytumėte skirtumą.</p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setBaIndex((prev) => (prev === 0 ? BEFORE_AFTER.length - 1 : prev - 1))}
+              className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer"
+            >
+              ← Ankstesnis
+            </button>
+            <button
+              type="button"
+              onClick={() => setBaIndex((prev) => (prev === BEFORE_AFTER.length - 1 ? 0 : prev + 1))}
+              className="bg-white hover:bg-zinc-200 text-black px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer"
+            >
+              Kitas darbas →
+            </button>
+          </div>
+        </div>
+
+        <div className="relative w-full h-[340px] sm:h-[460px] md:h-[520px] rounded-3xl overflow-hidden border border-zinc-800 select-none bg-zinc-950">
+          <img src={currentBA.after} alt="Po darbo" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}>
+            <img src={currentBA.before} alt="Prieš darbą" className="w-full h-full object-cover" />
+          </div>
+          <div className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_15px_rgba(0,0,0,0.8)] pointer-events-none" style={{ left: `${sliderPos}%` }}>
+            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 bg-white text-black rounded-full font-extrabold text-xs flex items-center justify-center shadow-xl">
+              ↔
+            </div>
+          </div>
+          <span className="absolute top-4 left-4 bg-black/75 border border-zinc-700 text-white text-xs font-bold px-3 py-1 rounded-full">PRIEŠ (#{currentBA.id})</span>
+          <span className="absolute top-4 right-4 bg-emerald-500 text-black text-xs font-extrabold px-3 py-1 rounded-full">PO (#{currentBA.id})</span>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={sliderPos}
+            onChange={(e) => setSliderPos(Number(e.target.value))}
+            aria-label="Prieš ir Po slankiklis"
+            className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 mt-4 justify-center">
+          {BEFORE_AFTER.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setBaIndex(idx)}
+              className={`w-8 h-8 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                baIndex === idx
+                  ? 'bg-white text-black border-white'
+                  : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:border-zinc-600'
+              }`}
+            >
+              {item.id}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section id="galerija" className="py-12 px-4 max-w-6xl mx-auto border-t border-zinc-900">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija</h2>
-            <p className="text-zinc-400 text-sm mt-1">Pavyzdžiai iš mūsų studijos Lentvaryje (paspauskite ant nuotraukos, kad padidintumėte).</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-white">Atliktų darbų galerija ({GALLERY_PHOTOS.length})</h2>
+            <p className="text-zinc-400 text-sm mt-1">Paspauskite ant bet kurios nuotraukos, kad padidintumėte per visą ekraną.</p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <a href={FB_PAGE} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl">Facebook puslapis →</a>
@@ -179,20 +260,30 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {['/darbas1.jpg', '/darbas2.jpg', '/darbas3.jpg', '/darbas4.jpg'].map((src, i) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          {visiblePhotos.map((src, i) => (
             <img
               key={i}
               src={src}
               alt={`Atliktas darbas ${i + 1}`}
               onClick={() => setZoomImg(src)}
-              className="w-full h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-500 transition cursor-zoom-in"
+              className="w-full h-56 sm:h-64 object-cover rounded-2xl border border-zinc-800 hover:border-zinc-500 transition cursor-zoom-in"
             />
           ))}
         </div>
+
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAllGallery(!showAllGallery)}
+            className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white text-xs font-bold px-6 py-3 rounded-xl cursor-pointer"
+          >
+            {showAllGallery ? 'Suskleisti galeriją ↑' : `Rodyti visus darbus (${GALLERY_PHOTOS.length}) ↓`}
+          </button>
+        </div>
       </section>
 
-      <section id="paslaugos" className="py-16 px-4 bg-zinc-950 border-y border-zinc-900">
+            <section id="paslaugos" className="py-16 px-4 bg-zinc-950 border-y border-zinc-900">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Atliekami darbai</h2>
           <p className="text-zinc-400 text-sm mb-10">Dėl konkretaus darbo apimties ir laiko parašykite mums per Facebook arba Instagram.</p>
@@ -215,7 +306,7 @@ export default function Home() {
         </div>
       </section>
 
-            <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
+      <section id="kvapukai" className="py-16 px-4 max-w-6xl mx-auto">
         <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 md:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
             <div>
@@ -303,7 +394,7 @@ export default function Home() {
               )}
             </div>
 
-            <div className="pt-6 border-t border-zinc-900">
+                        <div className="pt-6 border-t border-zinc-900">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <h3 className="font-bold text-white text-sm">2 žingsnis: Pasirinkite kvapo aromatą</h3>
                 <span className="text-xs text-emerald-400 font-medium">Pasirinkta: {selectedAroma.name}</span>
@@ -375,7 +466,10 @@ export default function Home() {
                 <button type="button" onClick={copyOrderText} className="text-xs bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-semibold px-4 py-2.5 rounded-lg cursor-pointer">
                   📋 Kopijuoti užsakymą
                 </button>
-                               <a href={IG_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-zinc-950 border border-zinc-700 text-white font-semibold px-4 py-2.5 rounded-lg">
+                <a href={FB_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-lg">
+                  Siųsti per Facebook
+                </a>
+                <a href={IG_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-zinc-950 border border-zinc-700 text-white font-semibold px-4 py-2.5 rounded-lg">
                   Siųsti per Instagram
                 </a>
               </div>
@@ -420,4 +514,3 @@ export default function Home() {
     </div>
   );
 }
-

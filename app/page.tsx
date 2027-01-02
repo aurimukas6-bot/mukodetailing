@@ -5,12 +5,12 @@ const SERVICES = [
   { img: '/paslauga1.jpg', title: 'Sausas salono valymas', desc: 'Kruopštus salono dulkių, kilimėlių, panelės ir sunkiai pasiekiamų vietų išvalymas.' },
   { img: '/paslauga2.jpg', title: 'Lempų poliravimas', price: '40 €', desc: 'Pageltusių ir subraižytų žibintų atnaujinimas, skaidrumo ir apšvietimo atstatymas.' },
   { img: '/paslauga1.jpg', title: 'Dviejų etapų poliravimas', price: 'nuo 150 €', desc: 'Gilus kėbulo įbrėžimų šalinimas ir maksimalaus blizgesio atstatymas dviem etapais.' },
-  { img: '/paslauga3.jpg', title: 'Ratų kosmetinis remontas', desc: 'Ratlankių pabraižymų tvarkymas, atnaujinimas ir estetinės išvaizdos grąžinimas.' },
+  { img: '/paslauga3.jpg', title: 'Ratų kosmetinis remontas', price: 'nuo 80 €', desc: 'Ratlankių pabraižymų tvarkymas, atnaujinimas ir estetinės išvaizdos grąžinimas.' },
   { img: '/paslauga4.jpg', title: 'Smulkūs dažymo darbai', desc: 'Lokalių kėbulo defektų, įbrėžimų ir smulkių pažeidimų paruošimas bei dažymas.' },
   { img: '/paslauga5.jpg', title: 'Tiuning elementų montavimas', desc: 'Spoilerių, slenksčių, grotelių ir kitų išorės ar vidaus stiliaus detalių montavimas.' },
-  { img: '/paslauga6.jpg', title: 'Android sistemų montavimas', desc: 'Modernių multimedijos ekranų, galinio vaizdo kamerų ir CarPlay/Android Auto diegimas.' },
+  { img: '/paslauga6.jpg', title: 'Android sistemų montavimas', price: 'nuo 50 €', desc: 'Modernių multimedijos ekranų, galinio vaizdo kamerų ir CarPlay/Android Auto diegimas.' },
   { img: '/paslauga7.jpg', title: 'Smulkūs remonto darbai', desc: 'Įvairūs kasdieniai automobilio techniniai ir eksploataciniai tvarkymo darbai.' },
-  { img: '/paslauga8.jpg', title: 'Sezoninis ratų keitimas ir saugojimas', desc: 'Paruoštų sezoninių ratų keitimas (be balansavimo) su galimybe juos saugoti pas mus.' },
+  { img: '/paslauga8.jpg', title: 'Sezoninis ratų keitimas ir saugojimas', price: 'nuo 35 €', desc: 'Paruoštų sezoninių ratų keitimas (be balansavimo) su galimybe juos saugoti pas mus.' },
 ];
 
 const BEFORE_AFTER = Array.from({ length: 18 }, (_, i) => ({
@@ -89,7 +89,6 @@ const FAQS = [
   { q: 'Kur tiksliai esate įsikūrę ir kaip užsiregistruoti?', a: 'Esame įsikūrę Lentvaryje (Trakų raj.). Dėl konkretaus atvykimo laiko ir tikslaus adreso parašykite mums žinutę per Facebook arba Instagram.' },
   { q: 'Kiek laiko užtrunka lempų poliravimas ar salono valymas?', a: 'Žibintų poliravimas paprastai užtrunka apie 1–1,5 val., o sausas salono valymas – 2–3 val., priklausomai nuo automobilio būklės.' },
   { q: 'Kaip vyksta sezoninis ratų keitimas ir saugojimas?', a: 'Keičiame paruoštus (jau subalansuotus) sezoninius ratus be balansavimo paslaugos. Taip pat galite palikti savo ratų komplektą saugoti pas mus iki kito sezono.' },
-  { q: 'Per kiek laiko pagaminate individualius kvapukus?', a: 'Pagal jūsų pasirinktą šabloną arba jūsų atsiųstą nuotrauką kvapukus pagaminame per 1–3 darbo dienas. Galime perduoti Lentvaryje arba išsiųsti paštomatu.' },
 ];
 
 const SLASH = "/";
@@ -396,8 +395,7 @@ export default function Home() {
                 </div>
               )}
             </div>
-
-                        <div className="pt-6 border-t border-zinc-900">
+            <div className="pt-6 border-t border-zinc-900">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <h3 className="font-bold text-white text-sm">2 žingsnis: Pasirinkite kvapo aromatą</h3>
                 <span className="text-xs text-emerald-400 font-medium">Pasirinkta: {selectedAroma.name}</span>

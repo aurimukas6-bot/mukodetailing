@@ -85,16 +85,17 @@ const AROMAS = [
 ];
 
 const FAQS = [
-  { q: 'Kur tiksliai esate įsikūrę ir kaip užsiregistruoti?', a: 'Esame įsikūrę Lentvaryje (Trakų raj.). Dėl konkretaus atvykimo laiko ir tikslaus adreso parašykite mums žinutę per Facebook arba Instagram.' },
+  { q: 'Kur tiksliai esate įsikūrę ir kaip užsiregistruoti?', a: 'Esame įsikūrę Lentvaryje (Trakų raj.). Dėl konkretaus atvykimo laiko ir tikslaus adreso užpildykite registracijos formą arba parašykite mums žinutę.' },
   { q: 'Kiek laiko užtrunka lempų poliravimas ar salono valymas?', a: 'Žibintų poliravimas paprastai užtrunka apie 1–1,5 val., o sausas salono valymas – 2–3 val., priklausomai nuo automobilio būklės.' },
   { q: 'Kaip vyksta sezoninis ratų keitimas ir saugojimas?', a: 'Keičiame paruoštus (jau subalansuotus) sezoninius ratus be balansavimo paslaugos. Taip pat galite palikti savo ratų komplektą saugoti pas mus iki kito sezono.' },
 ];
 
 const SLASH = "/";
 const USER = "mukodetailing";
+const PHONE_NUM = "+37064551178";
 const FB_PAGE = "https://facebook.com" + SLASH + USER;
 const IG_PAGE = "https://instagram.com" + SLASH + USER + SLASH;
-const FB_MSG = FB_PAGE;
+const FB_MSG = "https://m.me" + SLASH + USER;
 const IG_MSG = IG_PAGE;
 
 export default function Home() {
@@ -113,6 +114,8 @@ export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const [regService, setRegService] = useState(SERVICES[0].title);
+  const [regName, setRegName] = useState('');
+  const [regPhone, setRegPhone] = useState('');
   const [regCar, setRegCar] = useState('');
   const [regDate, setRegDate] = useState('');
   const [regNote, setRegNote] = useState('');
@@ -134,12 +137,16 @@ export default function Home() {
     }
   };
 
+  const formattedDate = regDate ? regDate.replace('T', ' ') : '';
+  const serviceMessageText = `Sveiki! Norėčiau užsiregistruoti MukO detailing:\n• Paslauga: ${regService}${regName ? `\n• Vardas: ${regName}` : ''}${regPhone ? `\n• Tel. nr.: ${regPhone}` : ''}${regCar ? `\n• Automobilis: ${regCar}` : ''}${formattedDate ? `\n• Data ir laikas: ${formattedDate}` : ''}${regNote ? `\n• Komentaras: ${regNote}` : ''}\n(Prisegu automobilio / defekto nuotrauką įvertinimui)`;
+
   const copyServiceRegText = () => {
-    const text = `Sveiki! Norėčiau užsiregistruoti / pasitarti dėl paslaugos MukO detailing:\n• Paslauga: ${regService}${regCar ? `\n• Automobilis: ${regCar}` : ''}${regDate ? `\n• Pageidaujamas laikas: ${regDate}` : ''}${regNote ? `\n• Komentaras: ${regNote}` : ''}\n(Prisegu automobilio / defekto nuotrauką įvertinimui)`;
-    navigator.clipboard.writeText(text);
-    setCopiedMsg('Užklausos tekstas nukopijuotas! Įklijuokite jį į žinutę ir prisekite nuotrauką.');
+    navigator.clipboard.writeText(serviceMessageText);
+    setCopiedMsg('Užklausos tekstas nukopijuotas! Tiesiog įklijuokite (Paste) ir paspauskite Siųsti.');
     setTimeout(() => setCopiedMsg(''), 5000);
   };
+
+  const smsHref = `sms:${PHONE_NUM}?body=${encodeURIComponent(serviceMessageText)}`;
 
   const copyOrderText = () => {
     const designPart = isCustomPhoto
@@ -170,11 +177,13 @@ export default function Home() {
             <a href="#kvapukai" className="hover:text-amber-400 transition">Kvapukai</a>
           </div>
           <div className="flex gap-2">
+            <a href={`tel:${PHONE_NUM}`} className="bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-xs text-amber-300 font-bold transition">
+              📞 Skambinti
+            </a>
             <button onClick={handleShare} className="bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-xs text-zinc-200 transition cursor-pointer">
               🔗 Dalintis
             </button>
-            <a href={IG_MSG} target="_blank" rel="noreferrer" className="bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-xs transition">Instagram</a>
-            <a href={FB_MSG} target="_blank" rel="noreferrer" className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-lg shadow-amber-500/20 transition">Facebook</a>
+            <a href={FB_MSG} target="_blank" rel="noreferrer" className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-lg shadow-amber-500/20 transition">Messenger</a>
           </div>
         </div>
       </nav>
@@ -197,7 +206,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16 relative flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl text-center lg:text-left">
             <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 rounded-full">
-              📍 Lentvaris • Trakų raj.
+              📍 Lentvaris • Trakų raj. • 📞 +370 645 51178
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Automobilių estetika, remontas ir <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">individualūs kvapukai</span>
@@ -206,8 +215,8 @@ export default function Home() {
               Profesionalus kėbulo bei žibintų poliravimas, salono valymas, ratlankių kosmetinis remontas, Android sistemų montavimas ir rankų darbo kvapukai pagal jūsų automobilį.
             </p>
             <div className="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
-              <a href="#paslaugos" className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold text-xs px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition">
-                Paslaugos ir registracija ↓
+              <a href="#registracija" className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold text-xs px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition">
+                📅 Registruotis darbams ↓
               </a>
               <a href="#kvapukai" className="bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs px-6 py-3.5 rounded-xl transition">
                 🌿 Susikurti kvapuką (15 €)
@@ -237,7 +246,7 @@ export default function Home() {
           <div>
             <span className="text-xs uppercase tracking-widest text-amber-400 font-bold">Kainoraštis ir darbai</span>
             <h2 className="text-2xl md:text-3xl font-bold text-white mt-1">Atliekami darbai</h2>
-            <p className="text-zinc-400 text-sm mt-1">Dėl konkretaus darbo apimties ir laiko užpildykite užklausą apačioje arba parašykite mums.</p>
+            <p className="text-zinc-400 text-sm mt-1">Dėl konkretaus darbo apimties ir laiko užpildykite registraciją apačioje arba paskambinkite.</p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <a href={FB_PAGE} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-bold px-4 py-2.5 rounded-xl hover:bg-zinc-200 transition">Facebook puslapis →</a>
@@ -264,15 +273,15 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-10 bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-amber-400/30 rounded-3xl p-6 md:p-8 shadow-xl">
+        <div id="registracija" className="mt-10 bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-amber-400/30 rounded-3xl p-6 md:p-8 shadow-xl">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span className="text-xs uppercase tracking-widest text-amber-400 font-bold">Greita registracija ir įvertinimas</span>
             <span className="text-xs text-zinc-400">📸 Galite pridėti defekto / automobilio foto žinutėje</span>
           </div>
           <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Užsiregistruokite darbams arba atsiųskite nuotrauką įvertinimui</h3>
-          <p className="text-xs text-zinc-400 mb-6">Pasirinkite dominančią paslaugą, įrašykite automobilio duomenis – sugeneruosime paruoštą žinutę, kurią galėsite išsiųsti kartu su nuotraukomis.</p>
+          <p className="text-xs text-zinc-400 mb-6">Įveskite savo vardą, telefono numerį, pasirinkite datą kalendoriuje ir išsiųskite tiesioginę žinutę per Messenger arba SMS.</p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
             <div>
               <div className="text-xs font-bold text-zinc-300 mb-1.5">1. Pasirinkite paslaugą</div>
               <select
@@ -289,7 +298,29 @@ export default function Home() {
             </div>
 
             <div>
-              <div className="text-xs font-bold text-zinc-300 mb-1.5">2. Automobilio markė / modelis</div>
+              <div className="text-xs font-bold text-zinc-300 mb-1.5">2. Jūsų vardas</div>
+              <input
+                type="text"
+                placeholder="Pvz., Tomas"
+                value={regName}
+                onChange={(e) => setRegName(e.target.value)}
+                className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 outline-none"
+              />
+            </div>
+
+            <div>
+              <div className="text-xs font-bold text-zinc-300 mb-1.5">3. Jūsų telefono numeris</div>
+              <input
+                type="tel"
+                placeholder="Pvz., +370 600 00000"
+                value={regPhone}
+                onChange={(e) => setRegPhone(e.target.value)}
+                className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 outline-none"
+              />
+            </div>
+
+            <div>
+              <div className="text-xs font-bold text-zinc-300 mb-1.5">4. Automobilio markė / modelis</div>
               <input
                 type="text"
                 placeholder="Pvz., BMW F10 / Audi A6"
@@ -300,18 +331,17 @@ export default function Home() {
             </div>
 
             <div>
-              <div className="text-xs font-bold text-zinc-300 mb-1.5">3. Pageidaujama diena / laikas</div>
+              <div className="text-xs font-bold text-zinc-300 mb-1.5">5. Pageidaujama data ir laikas (kalendorius)</div>
               <input
-                type="text"
-                placeholder="Pvz., Šį šeštadienį / Kitą savaitę"
+                type="datetime-local"
                 value={regDate}
                 onChange={(e) => setRegDate(e.target.value)}
-                className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 outline-none"
+                className="w-full bg-black border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 outline-none [color-scheme:dark]"
               />
             </div>
 
             <div>
-              <div className="text-xs font-bold text-zinc-300 mb-1.5">4. Trumpas komentaras (nebūtina)</div>
+              <div className="text-xs font-bold text-zinc-300 mb-1.5">6. Trumpas komentaras (nebūtina)</div>
               <input
                 type="text"
                 placeholder="Pvz., Pabraižytas ratlankis, atsiųsiu foto"
@@ -324,17 +354,17 @@ export default function Home() {
 
           <div className="bg-black/70 border border-white/10 p-4 rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-4">
             <div className="text-xs text-zinc-300">
-              💡 Paspaudus mygtuką, tekstas bus <strong>automatiškai nukopijuotas</strong> – tiesiog įklijuokite (<em>Paste</em>) jį į pokalbio langą ir <strong>prisekite automobilio nuotrauką</strong>!
+              💡 Paspaudus <strong>Messenger</strong>, žinutės tekstas bus nukopijuotas (tiesiog įklijuokite ir prisekite foto), o paspaudus <strong>SMS</strong> – tekstas įsirašys pats!
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">
-              <button type="button" onClick={copyServiceRegText} className="text-xs bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
-                📋 Kopijuoti užklausą
-              </button>
               <a href={FB_MSG} onClick={copyServiceRegText} target="_blank" rel="noreferrer" className="text-xs bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold px-4 py-2.5 rounded-xl shadow-md">
-                Siųsti per Facebook + Foto
+                💬 Siųsti į Messenger + Foto
+              </a>
+              <a href={smsHref} onClick={copyServiceRegText} className="text-xs bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold px-4 py-2.5 rounded-xl transition">
+                📱 Siųsti tiesioginę SMS
               </a>
               <a href={IG_MSG} onClick={copyServiceRegText} target="_blank" rel="noreferrer" className="text-xs bg-zinc-900 border border-white/20 hover:border-white/40 text-white font-semibold px-4 py-2.5 rounded-xl transition">
-                Siųsti per Instagram + Foto
+                Instagram
               </a>
             </div>
           </div>
@@ -516,7 +546,7 @@ export default function Home() {
               {isCustomPhoto && (
                 <div className="mt-4 bg-amber-500/10 border border-amber-400/40 rounded-xl p-4 space-y-2">
                   <div className="text-xs font-bold text-amber-300">📸 Užsakymas su Jūsų nuotrauka ar logotipu:</div>
-                  <p className="text-xs text-zinc-300">Apačioje paspaudus <strong>„Siųsti per Facebook“</strong> arba <strong>„Siųsti per Instagram“</strong>, tiesiog prisekite savo nuotrauką pokalbio lange – mes paruošime maketą!</p>
+                  <p className="text-xs text-zinc-300">Apačioje paspaudus <strong>„Siųsti per Messenger“</strong> arba <strong>„Instagram“</strong>, tiesiog prisekite savo nuotrauką pokalbio lange – mes paruošime maketą!</p>
                   <input
                     type="text"
                     placeholder="Trumpai aprašykite, kokia nuotrauka ar užrašas bus (nebūtina)"
@@ -601,50 +631,4 @@ export default function Home() {
                   📋 Kopijuoti užsakymą
                 </button>
                 <a href={FB_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold px-4 py-2.5 rounded-lg shadow-md">
-                  Siųsti per Facebook
-                </a>
-                <a href={IG_MSG} onClick={copyOrderText} target="_blank" rel="noreferrer" className="text-xs bg-black border border-white/20 hover:border-white/40 text-white font-semibold px-4 py-2.5 rounded-lg transition">
-                  Siųsti per Instagram
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="duk" className="py-12 px-4 max-w-4xl mx-auto">
-        <h2 className="text-2xl font-bold mb-6 text-center text-white">Dažniausiai užduodami klausimai</h2>
-        <div className="space-y-3">
-          {FAQS.map((faq, idx) => (
-            <div key={idx} className="bg-zinc-900/50 border border-white/10 rounded-2xl overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-sm text-white cursor-pointer"
-              >
-                <span>{faq.q}</span>
-                <span className="text-amber-400 font-bold">{openFaq === idx ? '−' : '+'}</span>
-              </button>
-              {openFaq === idx && (
-                <div className="px-6 pb-4 text-xs text-zinc-400 leading-relaxed border-t border-white/10 pt-3">
-                  {faq.a}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <footer className="border-t border-white/10 py-12 px-4 text-center space-y-5 bg-zinc-950/60">
-        <img src="/logo.png" alt="MukO detailing" className="h-14 mx-auto object-contain opacity-90" />
-        <div className="text-sm text-zinc-400">📍 Lentvaris, Trakų raj.</div>
-        <div className="flex flex-wrap justify-center gap-4 text-sm text-zinc-300">
-          <a href={FB_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-amber-400 transition">Facebook: mukodetailing</a>
-          <a href={IG_PAGE} target="_blank" rel="noreferrer" className="underline hover:text-amber-400 transition">Instagram: @mukodetailing</a>
-          <button onClick={handleShare} className="underline hover:text-amber-400 transition cursor-pointer">🔗 Dalintis programėle</button>
-        </div>
-        <p className="text-xs text-zinc-600 pt-2">© 2027 MukO detailing. Visos teisės saugomos.</p>
-      </footer>
-    </div>
-  );
-}
+                  Siųsti per Messenger
